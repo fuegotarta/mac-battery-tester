@@ -53,7 +53,7 @@ GitHub Actions ejecuta estas comprobaciones en Linux y macOS. El efecto físico 
 
 Repositorio de destino: [fuegotarta/mac-battery-tester](https://github.com/fuegotarta/mac-battery-tester), con título **Mac Battery tester**. Contiene cliente, servidor y pruebas. No se incluyen datos privados del taller ni el correo de la cuenta.
 
-Hay una licencia MIT propuesta en `LICENSE-MIT.propuesta.txt`; debe confirmarse y renombrarse a `LICENSE` antes de la publicación pública. Ver [PUBLICAR.md](docs/PUBLICAR.md).
+La licencia MIT está propuesta en `LICENSE-MIT.propuesta.txt` y pendiente de confirmación; todavía no hay una licencia definitiva en `LICENSE`. Ver [PUBLICAR.md](docs/PUBLICAR.md).
 
 ## Fuentes
 

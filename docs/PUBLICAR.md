@@ -2,7 +2,7 @@
 
 Nombre visible: **Mac Battery tester**. Repositorio previsto: `fuegotarta/mac-battery-tester`. El contenido se prepara sin mediciones del taller ni secretos. El cliente queda sin URL de producción.
 
-Antes de publicar, confirmar la licencia propuesta MIT y renombrar `LICENSE-MIT.propuesta.txt` a `LICENSE`, quitando la primera línea explicativa. El correo facilitado en la conversación no se incorpora al proyecto público.
+Antes de declarar el proyecto bajo MIT, confirmar esa licencia propuesta y renombrar `LICENSE-MIT.propuesta.txt` a `LICENSE`, quitando la primera línea explicativa. El correo facilitado en la conversación no se incorpora al proyecto público.
 
 Revisar el contenido de Git antes de subirlo. Debe contener código, ejemplos, documentación y tests; nunca `Resultados`, `.test-output`, bases de datos, `.env`, `Servidor.txt` local ni recibos de aportes.
 
