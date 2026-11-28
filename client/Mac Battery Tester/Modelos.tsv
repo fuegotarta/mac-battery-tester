@@ -1,0 +1,18 @@
+# patron_identificador	ciclos_referencia	familia
+# Fuente ciclos: https://support.apple.com/102888 — consultada 2026-11-28
+# Identificadores: https://support.apple.com/108052 https://support.apple.com/102869 https://support.apple.com/103257
+# No incluye horas publicitadas como referencia de esta carga de CPU.
+^MacBookPro[1-4],[1-3]$	300	MacBook Pro Intel anterior a finales de 2008
+^MacBookPro5,1$	500	MacBook Pro 15 pulgadas finales de 2008
+^MacBookPro5,[2-5]$	1000	MacBook Pro 2009
+^MacBookPro([6-9]|1[0-8]),[1-5]$	1000	MacBook Pro 2010–2021
+^MacBookAir1,1$	300	MacBook Air original
+^MacBookAir([3-9]|10),[12]$	1000	MacBook Air 2010–2020
+^MacBook[1-5],[12]$	300	MacBook anterior a finales de 2009
+^MacBook([6-9]|10),1$	1000	MacBook finales de 2009–2017
+^Mac14,(2|5|6|7|9|10|15)$	1000	MacBook Apple Silicon 2022–2023
+^Mac15,(3|6|7|8|9|10|11|12|13)$	1000	MacBook Apple Silicon 2023–2024
+^Mac16,(1|5|6|7|8|12|13)$	1000	MacBook Apple Silicon 2024–2025
+^Mac17,(2|3|4|6|7|8|9|10|11|12|13)$	1000	MacBook Apple Silicon 2025–2026
+^Mac18,1$	1000	MacBook Pro 14 pulgadas M6
+# MacBookAir2,1 abarca finales de 2008 y mediados de 2009, con limites distintos: no inferir.

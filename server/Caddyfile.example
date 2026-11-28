@@ -1,0 +1,8 @@
+# Reemplazar por un dominio propio apuntado al VPS antes de habilitar el cliente.
+mediciones.example.com {
+    request_body {
+        max_size 256KB
+    }
+    reverse_proxy 127.0.0.1:8080
+    # No habilitar access logs para este endpoint sin actualizar el aviso de privacidad.
+}

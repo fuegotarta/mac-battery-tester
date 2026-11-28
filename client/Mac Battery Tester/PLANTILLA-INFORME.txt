@@ -1,0 +1,36 @@
+INFORME DE AUTONOMÍA DE MACBOOK
+
+Fecha:
+Número de serie del equipo:
+Número de serie de batería (si disponible):
+Modelo / arquitectura / versión de macOS:
+Carpeta de prueba:
+Perfil elegido:
+Brillo y suspensión de pantalla:
+Aplicaciones abiertas / red / periféricos:
+Temperatura ambiente aproximada, si se conoce:
+
+RESULTADOS (copiar de Informe.txt)
+Hora de primera muestra:
+Hora de última muestra completa:
+Duración observada:
+Porcentaje inicial / final:
+Ciclos:
+Temperatura de batería mínima / máxima:
+Potencia media muestreada con signo, si está disponible:
+Estado / motivo de cierre informado:
+
+OBSERVACIÓN DEL USUARIO
+¿La Mac se apagó, suspendió o se detuvo manualmente?:
+¿Se conectó el cargador durante la prueba?:
+¿Hubo cierre de tapa, suspensión manual o reinicio?:
+Comportamiento observado, avisos o anomalías:
+Evidencia pertinente de eventos.txt / energia-recuperacion.txt:
+
+CONCLUSIÓN
+La batería sostuvo la carga elegida durante ______ de tiempo observado,
+desde ______ % hasta ______ % en las condiciones indicadas.
+La medición termina en la última muestra guardada; no determina por sí sola
+la hora exacta ni la causa del apagado y no certifica salud de batería.
+
+Adjuntos: Informe.txt, Mediciones.csv y registros de energía pertinentes.

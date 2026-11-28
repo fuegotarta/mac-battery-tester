@@ -1,0 +1,199 @@
+MAC BATTERY TESTER — VERSIÓN PORTÁTIL PARA TALLER
+
+USO RÁPIDO
+1. Copiá la carpeta completa «Mac Battery Tester» al Escritorio del macOS
+   externo o a otra carpeta de ese disco con permiso de escritura.
+2. Abrí «Iniciar prueba.command» con doble clic.
+3. Desconectá el cargador y cualquier dock que alimente la Mac.
+4. Elegí carga moderada o máxima y escribí y minúscula y presioná Enter.
+5. Dejá Terminal y la tapa abiertos hasta el apagado o suspensión crítica.
+6. Volvé a encender y abrí «Consultar resultados.command».
+   Recupera las pruebas interrumpidas y abre la carpeta Resultados en Finder.
+
+TODOS LOS ARCHIVOS DEL PROGRAMA QUEDAN EN SU CARPETA
+Mac Battery Tester/
+  Iniciar prueba.command
+  Consultar resultados.command
+  Detener prueba.command
+  Reparar permisos.command
+  Motor.sh                         (no borrar: lo usan los accesos)
+  LEEME.txt
+  PLANTILLA-INFORME.txt
+  VALIDACION.txt
+  Resultados/
+    C02XXXXXXX - MacBookPro18,3/
+      Especificaciones.txt         (última captura de este equipo)
+      Prueba-2026-11-27_13-30-00-PID/
+        Especificaciones.txt       (captura propia de esa prueba)
+        Mediciones.csv
+        Informe.txt
+        Diagnostico_bateria.json
+        configuracion.txt
+        eventos.txt
+        estado.txt
+        host-uuid.txt
+        bateria-inicial.txt
+        bateria-ultima.txt
+        energia-inicial.txt
+        energia-recuperacion.txt   (cuando corresponde)
+
+El nombre del equipo usa su número de serie físico y su identificador de
+modelo. El PID evita colisiones entre pruebas con la misma fecha/hora.
+Una nueva prueba no borra pruebas anteriores. No hace falta instalar nada.
+No se guardan registros en Library/Logs, en el directorio personal ni en
+una ubicación fija externa a esta carpeta. Los temporales y el bloqueo
+.lock se crean dentro de Resultados. El sistema operativo puede escribir
+sus propios registros y metadatos como en cualquier ejecución de Terminal.
+Podés copiar o mover la carpeta completa una vez terminada la prueba.
+No la muevas ni desconectes su disco mientras esté en curso.
+
+IDENTIFICACIÓN Y ESPECIFICACIONES
+Se leen de la Mac en la que se ejecuta, aunque macOS esté en un disco externo:
+- Número de serie del equipo, UUID e identificador de modelo.
+- Nombre de modelo y número de modelo/parte que exponga Información del Sistema.
+- Procesador o chip, núcleos, arquitectura y RAM.
+- GPU y pantallas que exponga Información del Sistema.
+- Versión de macOS con la que se hizo la prueba.
+- Información de batería: serie, fabricante, capacidades, ciclos y condición
+  cuando estén disponibles, más los sensores originales de IOKit.
+No se inventan año, nombre comercial exacto o número de carcasa Axxxx si
+macOS no los informa. Si falta la serie se usa el UUID en el nombre de
+carpeta. Si no se puede leer ninguno, se cancela para no mezclar equipos.
+Especificaciones.txt se captura antes de iniciar el cronómetro.
+Cada prueba conserva su captura aunque luego cambie la batería o la RAM.
+
+MODOS DE CARGA
+Moderada: mitad de los núcleos lógicos, redondeando hacia arriba. Cada
+proceso trabaja aproximadamente 1 segundo y descansa 1 segundo.
+Máxima: un proceso por núcleo lógico, sin descansos programados.
+Máxima significa demanda de CPU: no es una prueba de GPU, una potencia fija
+ni una garantía de rendimiento constante. macOS conserva su gestión térmica.
+No usa grandes escrituras en disco para generar carga. Los registros sí
+requieren pequeñas escrituras periódicas.
+
+DESCARGA HASTA EL LÍMITE DE MACOS
+No corta por tiempo ni por porcentaje. Continúa hasta la suspensión o el
+apagado que gestione macOS por batería crítica. No fuerza el apagado ni
+desactiva protecciones. Caffeinate -di mantiene encendida la pantalla y evita la suspensión por
+inactividad durante la prueba. Al finalizar o detenerla se liberan esos
+bloqueos automáticamente, sin cambiar tus ajustes permanentes. Dejá la tapa
+abierta: esto no evita la suspensión al cerrarla ni la suspensión manual
+o por batería crítica.
+Guardá tu trabajo y usá una superficie ventilada, especialmente en máxima.
+También termina si conectás alimentación, detecta fuente desconocida,
+se cierra la entrada de Terminal o falla la carga/guardado de mediciones.
+
+CÓMO DETENER
+- S y Enter en la ventana de la prueba, o Ctrl+C.
+- Doble clic en «Detener prueba.command».
+- Abrir «Iniciar prueba.command» otra vez y elegir D si ya hay una activa.
+La solicitud por archivo y la conexión del cargador se revisan cada muestra.
+«Consultar resultados.command» abre los archivos aunque la prueba continúe;
+no inicia otra descarga ni cambia el estado de una ejecución activa.
+
+QUÉ ABRIR PARA LEER Y ARMAR UN INFORME
+Informe.txt: resumen legible, duración observada, porcentajes, ciclos,
+temperatura y potencia muestreada cuando están disponibles.
+Mediciones.csv: evolución completa; UTF-8, coma como separador y punto decimal.
+Diagnostico_bateria.json: identificación, estado, duración, porcentajes y
+últimos sensores en un formato procesable. Los sensores ausentes son null.
+Especificaciones.txt: ficha técnica y batería del equipo probado.
+PLANTILLA-INFORME.txt: completala con tus observaciones y el resumen.
+
+Las lecturas se guardan aproximadamente cada 10 segundos, más el tiempo de
+leer sensores y escribir archivos. El resumen y JSON se actualizan en cada
+lectura. Se solicita sync para vaciar los datos pendientes al disco.
+No es posible garantizar la última escritura ante una pérdida abrupta de
+energía o una falla del disco, especialmente si se desconecta el externo.
+
+RECUPERACIÓN TRAS APAGADO O SUSPENSIÓN
+No se instala un servicio de inicio. Al abrir Consultar resultados, se buscan
+todas las sesiones en_curso dentro de esta carpeta y se reconstruye el
+informe a partir de las filas completas del CSV. Se conserva el archivo
+original aunque tenga una última fila cortada. También puede recuperar
+Iniciar prueba; si recupera una sesión, no inicia otra en esa apertura.
+Si el proceso sobrevivió a una suspensión, una pausa de más de 40 segundos
+finaliza la prueba antes de añadir una nueva muestra. No suma ese período
+al tiempo observado. Pausas menores y cambios de reloj pueden influir.
+Si consultás el disco en otra Mac, también podés recuperar el informe, pero
+no se le atribuyen los eventos de energía de esa otra máquina.
+
+ALCANCE DE LA MEDICIÓN
+La duración llega a la ÚLTIMA MUESTRA COMPLETA, no a la hora exacta de
+apagado. Normalmente el intervalo de muestreo limita la resolución, pero
+la pérdida de escrituras o pausas puede ampliar el margen: no es un error
+máximo garantizado de 10 segundos. Una sesión sin cierre no demuestra por
+sí sola que la batería se agotó. Revisá tus observaciones y los eventos de
+energía para distinguir apagado, suspensión, reinicio o cierre de Terminal.
+Este informe mide autonomía bajo esta carga; no certifica salud de batería.
+
+DATOS Y UNIDADES
+Porcentaje por pmset; voltaje en mV, corriente en mA y potencia calculada
+como voltaje × corriente. Corriente/potencia suelen ser negativas al descargar.
+La potencia media es promedio de muestras, no energía medida/certificada.
+Temperature/100 se interpreta como °C según la convención habitual de
+AppleSmartBattery; se deja vacío si falta o sale del rango 0–100 °C.
+Los campos de capacidad raw conservan su unidad original. MaxCapacity puede
+ser un porcentaje en Apple Silicon: no tratarlo automáticamente como mAh.
+Load average a 1 minuto no es porcentaje de CPU. El límite de velocidad de
+CPU no es MHz ni temperatura. No mide temperatura de CPU ni ventiladores.
+Para comparar, igualá carga inicial, brillo, pantalla, red, periféricos,
+aplicaciones y temperatura ambiente. El disco externo también consume energía.
+Los archivos incluyen números de serie: revisalos antes de compartirlos.
+
+SI EL DOBLE CLIC NO FUNCIONA
+Abrí Terminal, escribí «chmod +x » sin comillas y con espacio al final,
+arrastrá los tres archivos .command a la ventana y presioná Enter.
+Alternativa sin permiso ejecutable: escribí «/bin/bash » y arrastrá
+«Iniciar prueba.command» o «Consultar resultados.command»; Enter.
+Si Terminal pide acceso a la carpeta Escritorio, permitilo para poder
+escribir Resultados allí. No requiere sudo, Python, Homebrew ni internet.
+Conservá Motor.sh junto a los accesos. No basta con copiar solo un .command.
+Si está en un disco de solo lectura o lleno, no inicia la carga.
+
+ARRANQUE DESDE TU DISCO EXTERNO
+El programa no prepara ni modifica el arranque del disco. Necesitás una
+instalación completa de macOS compatible con el modelo, no solo un instalador
+USB o el entorno de Recuperación. Que el script funcione en Intel y Apple
+Silicon no implica que una misma instalación de macOS arranque en ambas
+arquitecturas o en cualquier Mac.
+En equipos T2 puede ser necesario permitir arranque externo. En Apple
+Silicon hay políticas de arranque propias de cada equipo y autorizaciones
+locales; no se promete arrancar sin cambios/autorización en el sistema interno.
+El programa no solicita cambios en esas políticas ni escribe deliberadamente
+en los volúmenes internos del cliente. Sus resultados van solo a esta carpeta.
+
+Referencias de Apple sobre arranque externo y seguridad:
+https://support.apple.com/111336
+https://support.apple.com/guide/security/sec7d92dc49f/web
+Manual de caffeinate:
+https://github.com/apple-oss-distributions/PowerManagement/blob/main/caffeinate/caffeinate.8
+
+PERMISOS PORTÁTILES (actualización 28/11/2026)
+Las carpetas nuevas de Resultados permiten lectura, escritura y acceso a
+todas las cuentas locales (777); los archivos nuevos permiten lectura y
+escritura (666). Al abrir el programa se intentan corregir también los
+permisos y ACL anteriores, únicamente dentro de Resultados, sin seguir
+enlaces simbólicos. Esto permite compartir los datos entre cuentas del taller.
+Si una carpeta vieja pertenece a otra cuenta y no puede corregirse, abrí
+Reparar permisos.command. Solo si hace falta, te ofrece reparar con una cuenta
+administradora: confirmá con y minúscula y escribí la contraseña en Terminal.
+No cambia el dueño, no borra archivos y no modifica permisos fuera de Resultados.
+Un disco de solo lectura o sin espacio necesita resolverse por separado.
+Para actualizar, copiá Motor.sh y los .command nuevos a tu carpeta de trabajo
+existente conservando Resultados. No reemplaces ni borres tus resultados.
+
+VERSIÓN 0.3.0 — ESTADO ESTIMADO Y APORTE VOLUNTARIO
+Informe.txt incluye ahora una estimación explicada de capacidad y ciclos
+según el modelo. También se guardan Estado_bateria.txt y Estimacion_bateria.json.
+La estimación puede ser «datos insuficientes»; no inventa referencias ni compara
+esta carga con horas publicitadas. Modelos.tsv y Diagnostico.awk deben quedarse
+junto a Motor.sh: para actualizar copiá todos los auxiliares nuevos sin borrar
+Resultados. Consultar resultados también actualiza informes anteriores.
+
+El servidor viene sin configurar: no se realizan conexiones externas. Cuando
+el responsable configure Servidor.txt, aparecerá una autorización separada por
+prueba. Solo y minúscula autoriza el aporte de esa prueba; Enter permite usar
+el programa sin aportar. Leé Privacidad.txt. Enviar informes.command reintenta
+los aportes previamente autorizados y pendientes. Nunca envía los informes
+completos ni las series de hardware. El uso local no requiere internet.

@@ -1,0 +1,54 @@
+APORTE VOLUNTARIO DE MEDICIONES — versión 1
+
+Esta distribución no tiene servidor habilitado. Cuando el responsable configure
+su URL en Servidor.txt, se mostrará el destino antes de solicitar autorización.
+El responsable deberá publicar su identidad, un contacto y su política de
+retención antes de distribuir una versión con recopilación habilitada.
+
+El programa funciona sin aportar datos. Para cada prueba, solo una respuesta
+y minúscula + Enter a la pregunta de aporte autoriza su envío. La autorización
+para iniciar la descarga es una pregunta diferente. Enter no autoriza aporte.
+No se transmiten pruebas antiguas que no tengan autorización registrada.
+
+Finalidad: reunir mediciones para estudiar baterías y desarrollar futuras
+referencias por modelo y condiciones de prueba. El informe actual se calcula
+localmente y no depende de haber aportado mediciones.
+
+Datos transmitidos: identificador aleatorio de prueba, versión de aplicación y
+consentimiento, identificador de modelo, arquitectura, versión de macOS, perfil,
+procesos e intervalo de carga, duración observada, porcentajes inicial/final,
+cantidad de muestras, capacidad estimada y su método, ciclos y referencia,
+conclusión orientativa, tipo de cierre, amplitud de descarga y hasta 2048
+puntos numéricos [segundos relativos, porcentaje, mV, mA, °C, W].
+
+No se envían el número de serie de Mac o batería, UUID del hardware, usuario,
+correo, nombre del equipo, ruta local, fecha/hora absoluta del cliente,
+Especificaciones.txt, logs de energía ni el informe local que contiene series.
+Los informes locales sí conservan la identificación necesaria para el taller.
+
+El servidor recibe necesariamente la IP de la conexión. La aplicación de
+servidor no la guarda en SQLite ni registra cuerpos HTTP. Puede utilizar un
+hash temporal de IP en memoria para limitar abuso. El administrador del VPS
+y cualquier proxy/hosting pueden tener registros propios y deben documentarlos.
+Aunque los datos se reducen, un modelo y una configuración poco comunes pueden
+ser reconocibles. No se promete anonimato absoluto.
+
+Se usa HTTPS y no se sigue una redirección a otro servidor. Un cambio de URL
+deja los aportes anteriores pendientes en vez de enviarlos a otro destinatario.
+Si no hay conexión se conserva Compartir.json localmente y se reintenta al
+consultar o con Enviar informes.command. Para cancelar un envío aún pendiente,
+borrá Consentimiento.txt de esa prueba antes de consultar/enviar nuevamente.
+
+El servidor de ejemplo conserva hasta 365 días por defecto; el responsable
+deberá confirmar su política antes de habilitarlo. La base y exportaciones no
+son públicas. No se suben automáticamente a GitHub.
+
+Después del envío, Recibo_envio.json contiene un identificador y un token para
+eliminar ese aporte mediante la API del servidor. Conservá ese recibo en privado.
+El responsable también puede eliminar aportes mediante su acceso administrativo.
+La eliminación en la base activa no elimina instantáneamente copias de seguridad;
+el responsable deberá informar su plazo de rotación de backups.
+
+No se transmite mientras la prueba de carga está activa. Al terminar o recuperar
+se intenta enviar únicamente lo autorizado. Si falta configuración, no se
+pregunta por aporte ni se conecta al servidor.

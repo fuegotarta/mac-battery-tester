@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Cliente, diagnóstico y transporte simulado
+        run: bash tests/diagnosis.sh
+      - name: Servidor y contrato cliente-servidor
+        run: node --test tests/server.test.mjs tests/payload.test.mjs

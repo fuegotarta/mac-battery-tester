@@ -1,0 +1,14 @@
+# Mediciones y datos privados de clientes
+**/Resultados/**
+.test-output/
+**/.env
+**/Servidor.txt
+server/data/
+*.sqlite
+*.sqlite-*
+*.db
+*.zip
+.DS_Store
+*.tmp.*
+node_modules/
+dist/
