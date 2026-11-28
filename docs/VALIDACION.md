@@ -1,6 +1,6 @@
 # Validación de la versión 0.3.0
 
-Fecha: 28 de noviembre de 2026. Entorno local: Windows, Bash de Git y Node.js 24. No se dispuso de hardware Mac ni de VPS real.
+Fecha: 28 de noviembre de 2026. Entorno local: Windows, Bash de Git y Node.js 24. También pasaron las pruebas automáticas en GitHub Actions sobre Linux, macOS 15 Apple Silicon y macOS 15 Intel. No se dispuso de MacBooks para una descarga física ni de un VPS real.
 
 ## Verificado
 
@@ -24,7 +24,10 @@ Las comprobaciones previas de CSV, recuperación, conexión del cargador, perfil
 - ACL/permisos entre cuentas sobre APFS/HFS+.
 - Efecto real de mantener pantalla/sistema despiertos y consumo de los perfiles.
 - HTTPS público, proxy, despliegue Docker y restauración de backups en el VPS del responsable.
-- Crear/publicar el repositorio y ejecutar por primera vez GitHub Actions.
+- Ampliar las pruebas de descarga física; el repositorio ya está publicado y GitHub Actions pasó en las tres plataformas.
 - Licencia definitiva, dominio e identidad/contacto del responsable de los datos.
 
 No se enviaron mediciones a terceros. No se usó ningún número de serie de una Mac real en las pruebas. Los ejemplos contienen identificadores ficticios.
+
+Evidencia de CI: https://github.com/fuegotarta/mac-battery-tester/actions/runs/46185360660
+Las comprobaciones macOS usan datos simulados: no certifican sensores reales ni autonomía física.

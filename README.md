@@ -2,7 +2,9 @@
 
 Herramienta portátil en español para talleres que prueban baterías de MacBook. Funciona con utilidades incluidas en macOS, Intel y Apple Silicon; el cliente no requiere instalaciones adicionales.
 
-**Versión 0.3.0 — desarrollo, pendiente de validación en Macs reales.** No hay un VPS de producción configurado y no se transmiten datos por defecto.
+[Descargar versión de prueba](https://github.com/fuegotarta/mac-battery-tester/releases/tag/v0.3.0-beta.1).
+
+**Versión 0.3.0 — pruebas automáticas aprobadas en Linux y macOS Intel/Apple Silicon; descarga física pendiente.** No hay un VPS de producción configurado y no se transmiten datos por defecto.
 
 ## Ejecutar en una Mac
 
